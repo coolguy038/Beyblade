@@ -33,11 +33,11 @@ jobs:
         run: |
           pxt clean
           pxt install
-          pxt build --cloud
+          pxt build
           mkdir -p web-dist
           cp -r built/* web-dist/
-          # Copy your index.html or assets if stored in root
-          cp index.html web-dist/ 2>/dev/null || true
+          cp index.html web-dist/
+          ls -la web-dist
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
