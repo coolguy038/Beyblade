@@ -91,6 +91,4 @@ forever(function () {
         urdeath2()
         game.gameOver(false)
     }
-    mySprite.sayText(urhealth)
-    myEnemy.sayText(enemyhealth)
 })
