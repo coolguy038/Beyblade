@@ -1,4 +1,4 @@
-// meta={"simUrl":"https://userpxt.io","cdnUrl":"https://cdn.makecode.com","version":"0.0.1","target":"arcade","targetVersion":"4.1.32"}
+// meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.32/---simulator","cdnUrl":"https://cdn.makecode.com","version":"0.0.1","target":"arcade","targetVersion":"4.1.32"}
 // total=2228509 new=76.06% cached=0.00% other=23.94%
 (function (ectx) {
 'use strict';
