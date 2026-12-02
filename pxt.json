@@ -1,0 +1,13 @@
+{
+    "name": "blocks",
+    "description": "",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "main.blocks",
+        "main.ts",
+        "main.py"
+    ],
+    "preferredEditor": "blocksprj"
+}
