@@ -1,5 +1,6 @@
 {
-    "name": "blocks",
+    "name": "Beyblade",
+    "version": "0.0.1",
     "description": "",
     "dependencies": {
         "device": "*"
@@ -8,6 +9,13 @@
         "main.blocks",
         "main.ts",
         "main.py"
+    ],
+    "targetVersions": {
+        "target": "4.1.32",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
     ],
     "preferredEditor": "blocksprj"
 }
