@@ -43,9 +43,11 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Pages Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './web-dist'
+      - name: Load artifact
+        run: sleep 5
 
       - name: Deploy to GitHub Pages
         id: deployment
