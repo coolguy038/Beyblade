@@ -8,7 +8,9 @@
     "files": [
         "main.blocks",
         "main.ts",
-        "main.py"
+        "main.py",
+        "tilemap.g.jres",
+        "tilemap.g.ts"
     ],
     "targetVersions": {
         "target": "4.1.32",
