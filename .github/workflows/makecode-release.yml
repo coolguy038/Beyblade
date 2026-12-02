@@ -1,67 +1,52 @@
-name: MakeCode Arcade Release
+name: MakeCode Arcade Web & Release
 
 on:
-  push
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write  # Required for gh release upload
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v5
-      - name: install node.js 22
+
+      - name: Install Node.js 22
         uses: actions/setup-node@v6
         with:
           node-version: 22
 
-      - name: install makecode
+      - name: Install MakeCode
         run: |
           npm install -g pxt
           pxt target arcade
 
-      - name: build js
+      - name: Build Web JS
         run: |
           pxt clean
           pxt install
           pxt build --cloud
+          mkdir -p web-dist
+          cp -r built/* web-dist/
+          # Copy your index.html or assets if stored in root
+          cp index.html web-dist/ 2>/dev/null || true
 
-      - name: build D51
-        continue-on-error: true
-        run: |
-          pxt clean
-          pxt install --hw samd51
-          pxt build --hw samd51 --cloud
-          cp ./built/binary.uf2 binary-d51.uf2
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
-      - name: build F4
-        continue-on-error: true
-        run: |
-          pxt clean
-          pxt install --hw stm32f401
-          pxt build --hw stm32f401 --cloud
-          cp ./built/binary.uf2 binary-f4.uf2
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './web-dist'
 
-      - name: build P0
-        continue-on-error: true
-        run: |
-          pxt clean
-          pxt install --hw rpi
-          pxt build --hw rpi --cloud
-          cp ./built/binary.uf2 binary-p0.uf2
-
-      - name: bundle all
-        run: |
-          cat binary-*.uf2 > ./built/arcade.uf2
-
-      - name: Upload Release Assets
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG_NAME=${GITHUB_REF#refs/tags/}
-          gh release upload $TAG_NAME \
-            built/arcade.uf2 \
-            binary-d51.uf2 \
-            binary-f4.uf2 \
-            binary-p0.uf2 \
-            --clobber
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
