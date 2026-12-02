@@ -57,6 +57,7 @@ controller.moveSprite(mySprite, randint(0, 50), randint(0, 50))
 myEnemy.follow(mySprite, randint(0, 50))
 let urhealth = randint(0, 500)
 let enemyhealth = randint(0, 500)
+game.setGameOverEffect(false, effects.none)
 game.onUpdateInterval(randint(500, 5000), function () {
     if (urhealth < 50) {
         mySprite.startEffect(effects.rings, 500)
