@@ -1,7 +1,7 @@
  
 
 
-> Open this page at [https://coolguy038.github.io/beybladenew/](https://coolguy038.github.io/beybladenew/)
+> Open this page at [https://coolguy038.github.io/Beyblade/](https://coolguy038.github.io/Beyblade/)
 
 ## Use as Extension
 
